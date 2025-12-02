@@ -36,7 +36,7 @@ public interface UserService {
     @NonNull User getById(@NonNull Long id);
 
     /** 
-     * Retrieves a single user entity by its unique login name and returns it as a domain obect
+     * Retrieves a single user entity by its unique login name and returns it as a domain obect.
      * 
      * @param loginName             the login name of the user to retrieve; must not be ull
      * @return                      the user with the specified login name; never null
