@@ -2,6 +2,7 @@ package de.seuhd.campuscoffee.domain.tests;
 
 import de.seuhd.campuscoffee.domain.model.*;
 import de.seuhd.campuscoffee.domain.ports.PosService;
+import de.seuhd.campuscoffee.domain.ports.UserService;
 import org.apache.commons.lang3.SerializationUtils;
 
 import java.time.LocalDateTime;

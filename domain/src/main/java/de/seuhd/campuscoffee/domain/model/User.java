@@ -26,7 +26,7 @@ import java.time.LocalDateTime;
 public record User (
         @Nullable Long id,
         @Nullable LocalDateTime createdAt,
-        @Nullalbe LocalDateTime updatedAt,
+        @Nullable LocalDateTime updatedAt,
         @NonNull String loginName,
         @NonNull String emailAddress,
         @NonNull String firstName,

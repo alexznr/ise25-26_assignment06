@@ -1,5 +1,6 @@
 package de.seuhd.campuscoffee.domain.ports;
 
+import de.seuhd.campuscoffee.domain.exceptions.NotFoundException;
 import de.seuhd.campuscoffee.domain.model.User;
 import org.jspecify.annotations.NonNull;
 
@@ -30,7 +31,7 @@ public interface UserService {
      * Retrieves a single user entity by its unique identifier and returns it as a domain object.
      * 
      * @param id                    the unique identifier of the user to retrieve; must not be null
-     * @return                      the user with the specified id; nver null
+      * @return                      the user with the specified id; never null
      * @throws NotFoundException    if no user exists with the given ID
      */
     @NonNull User getById(@NonNull Long id);
@@ -38,11 +39,11 @@ public interface UserService {
     /** 
      * Retrieves a single user entity by its unique login name and returns it as a domain obect.
      * 
-     * @param loginName             the login name of the user to retrieve; must not be ull
+      * @param loginName             the login name of the user to retrieve; must not be null
      * @return                      the user with the specified login name; never null
      * @throws NotFoundException    if no user exists with the given login name
      */
-    @NonNull User getByLoginName(@NonNull String loginName)
+     @NonNull User getByLoginName(@NonNull String loginName);
 
     /** 
      * Creates a new user or updates an existing one.
@@ -59,7 +60,7 @@ public interface UserService {
     /** 
      * Deletes a user by their unique identifier.
      * 
-     * @param id                    the unique identifer of the user to delete; must not be null
+      * @param id                    the unique identifier of the user to delete; must not be null
      * @throws NotFoundException    if no user exists with the given ID
      */
     void delete(@NonNull Long id);

@@ -1,5 +1,11 @@
 package de.seuhd.campuscoffee.domain.ports;
 
+import de.seuhd.campuscoffee.domain.exceptions.NotFoundException;
+import de.seuhd.campuscoffee.domain.model.User;
+import org.jspecify.annotations.NonNull;
+
+import java.util.List;
+
 /**
  * Port interface for user data operations.
  * This port is implemented by the data layer (adapter) and defines the contract

@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static de.seuhd.campuscoffee.tests.SystemTestUtils.Requests.userRequests;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class UsersSystemTests extends AbstractSysTest {
@@ -23,7 +24,7 @@ public class UsersSystemTests extends AbstractSysTest {
     void getUserById() {
         User userToCreate = TestFixtures.getUserListForInsertion().getFirst();
         UserDto createdUserDto = userRequests.create(List.of(userDtoMapper.fromDomain(userToCreate))).getFirst();
-        User retrievedUser = userDtoMapper.toDomain(userRequests.getById(createdUserDto.id()));
+        User retrievedUser = userDtoMapper.toDomain(userRequests.retrieveById(createdUserDto.id()));
         assertEquals(createdUserDto.id(), retrievedUser.id());
         assertEquals(userToCreate.loginName(), retrievedUser.loginName());
     }
@@ -37,7 +38,7 @@ public class UsersSystemTests extends AbstractSysTest {
                 .lastName("UpdatedLast")
                 .build();
         
-        UserDto result = userRequests.update(createdUserDto.id(), updatedUserDto);
+        UserDto result = userRequests.update(List.of(updatedUserDto)).getFirst();
         
         assertEquals("UpdatedFirst", result.firstName());
         assertEquals("UpdatedLast", result.lastName());

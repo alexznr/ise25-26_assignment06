@@ -1,8 +1,19 @@
 package de.seuhd.campuscoffee.data.impl;
 
+import de.seuhd.campuscoffee.data.mapper.UserEntityMapper;
+import de.seuhd.campuscoffee.data.persistence.UserEntity;
+import de.seuhd.campuscoffee.data.persistence.UserRepository;
+import de.seuhd.campuscoffee.data.util.ConstraintViolationChecker;
+import de.seuhd.campuscoffee.domain.exceptions.DuplicationException;
+import de.seuhd.campuscoffee.domain.exceptions.NotFoundException;
+import de.seuhd.campuscoffee.domain.model.User;
 import de.seuhd.campuscoffee.domain.ports.UserDataService;
 import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.NonNull;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 /**
  * Implementation of the user data service that the domain layer provides as a port.

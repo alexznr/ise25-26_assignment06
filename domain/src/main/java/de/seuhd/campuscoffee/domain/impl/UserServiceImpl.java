@@ -35,7 +35,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @NonNull
-    public User getByLoginName(@NonNull string loginName) {
+    public User getByLoginName(@NonNull String loginName) {
         return userDataService.getByLoginName(loginName);
     }
 
